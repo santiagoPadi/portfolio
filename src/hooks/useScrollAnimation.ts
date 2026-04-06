@@ -1,11 +1,10 @@
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 
-export function useScrollAnimation(options?: { once?: boolean; margin?: string; amount?: number }) {
+export function useScrollAnimation(options?: { once?: boolean; amount?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, {
     once: options?.once ?? true,
-    margin: options?.margin ?? "-100px",
     amount: options?.amount ?? 0.2,
   });
 
